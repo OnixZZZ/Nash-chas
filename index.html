@@ -26,15 +26,16 @@ button,input,textarea,select{font:inherit}button{cursor:pointer}
 .userline{font-size:13px;color:var(--muted)}
 .topline{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:6px 0 4px}
 
-.navwrap{position:sticky;top:0;z-index:6;background:#faf6f2;padding-top:10px;margin-bottom:24px}
-.navgroups{display:flex;gap:28px;padding:0 2px 12px;border-bottom:1px solid var(--line)}
-.ng{flex:none;background:none;border:0;padding:4px 0;color:var(--muted);font:600 15px var(--sans);letter-spacing:.2px;border-bottom:2px solid transparent}
-.ng .ngIcon{margin-right:6px;font-size:14px;opacity:.85}
-.ng.active{color:var(--wine);border-bottom-color:var(--wine);font-weight:700}
-.nav{display:flex;flex-wrap:wrap;gap:8px;padding:12px 2px 0}
-.nav button{white-space:nowrap;background:transparent;border:1px solid var(--line);border-radius:99px;padding:6px 16px;color:var(--muted);font:600 13px var(--sans)}
-.nav button.active{color:var(--wine);background:var(--rose);border-color:#e3b9c4}
 .view{display:none}.view.active{display:block}
+.bottomNav{position:fixed;left:0;right:0;bottom:0;z-index:14;display:flex;background:#fffffff2;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);box-shadow:0 -8px 24px #c589a820;padding:8px 4px calc(6px + env(safe-area-inset-bottom,0px))}
+.bn{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;padding:6px 2px;color:var(--muted);font:600 11px var(--sans)}
+.bn .bnIcon{font-size:21px;line-height:1.2}
+.bn.active{color:var(--wine)}
+.moreModal{max-width:420px}
+.moreGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:6px}
+.moreGrid button{display:flex;flex-direction:column;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px 6px;color:var(--ink);font:600 13px var(--sans);box-shadow:var(--shadow)}
+.moreGrid .bnIcon{font-size:26px}
+.shell{padding-bottom:88px}
 
 .panel{background:#fffffff2;border:1px solid var(--line);border-radius:30px;padding:26px;box-shadow:var(--shadow)}
 .login{max-width:420px;margin:8vh auto}.login h1{font:italic 700 30px/1.2 var(--serif);color:var(--wine);margin:0 0 8px}
@@ -102,12 +103,11 @@ h3{margin:0 0 4px;font:700 22px/1.25 var(--serif)}
 .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:30;padding:10px 22px;font-size:14px;font-weight:700;color:#fff;background:var(--ink);border-radius:99px;box-shadow:var(--shadow)}
 .footer{text-align:center;color:var(--muted);font:italic 16px var(--serif);margin-top:46px}
 @media(max-width:720px){
- .shell{padding:16px 14px 50px}.quickadd{gap:9px}.qa{width:66px;padding:11px 2px 8px}.qaIcon{width:36px;height:36px;font-size:17px}.brandmark{font-size:30px}.grid{grid-template-columns:1fr;gap:18px}
- .navwrap{padding-top:8px}.navgroups{gap:18px;padding-bottom:9px}.ng{font-size:13px}
- .nav{padding:9px 2px 0;gap:6px}.nav button{padding:6px 13px;font-size:12px}
+ .shell{padding:16px 14px calc(78px + env(safe-area-inset-bottom,0px))}.quickadd{gap:9px}.qa{width:66px;padding:11px 2px 8px}.qaIcon{width:36px;height:36px;font-size:17px}.brandmark{font-size:30px}.grid{grid-template-columns:1fr;gap:18px}
+ .bottomNav{padding:6px 2px calc(5px + env(safe-area-inset-bottom,0px))}.bn{font-size:10px}.bn .bnIcon{font-size:19px}
  .hero{padding:34px 14px 28px}.gallery{grid-template-columns:repeat(2,1fr)}.sectionhead h2{font-size:26px}
  .modalback{place-items:end center;padding:0}.modal{border-radius:26px 26px 0 0}#lightbox{place-items:center;padding:10px}
- .chatWindow{right:0;left:0;width:100%;max-width:100%;border-radius:16px 16px 0 0}.chatBody{height:min(420px,62vh)}
+ .chatWindow{right:0;left:0;width:100%;max-width:100%;border-radius:16px 16px 0 0;bottom:calc(54px + env(safe-area-inset-bottom,0px))}.chatBody{height:min(420px,56vh)}
 }
 .react{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
 .rb{border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:2px 12px;font-size:17px;line-height:1.6}
@@ -171,7 +171,7 @@ h3{margin:0 0 4px;font:700 22px/1.25 var(--serif)}
 .presRow{display:flex;align-items:center;gap:9px;padding:10px 16px;background:#fff;border:1px solid var(--line);border-radius:99px;font-size:14px;width:fit-content}
 .dot{width:9px;height:9px;border-radius:50%;background:#c9c0c3;flex:none}
 .dot.on{background:#4caf7d;box-shadow:0 0 0 4px #4caf7d26}
-.chatWindow{position:fixed;right:20px;bottom:0;z-index:15;width:340px;max-width:calc(100vw - 32px);background:#fff;border:1px solid var(--line);border-bottom:0;border-radius:16px 16px 0 0;box-shadow:0 10px 36px #6b2f4540;display:flex;flex-direction:column;overflow:hidden;transition:transform .2s}
+.chatWindow{position:fixed;right:20px;bottom:64px;z-index:13;width:340px;max-width:calc(100vw - 32px);background:#fff;border:1px solid var(--line);border-bottom:0;border-radius:16px 16px 0 0;box-shadow:0 10px 36px #6b2f4540;display:flex;flex-direction:column;overflow:hidden;transition:transform .2s,bottom .2s}
 .chatHead{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;padding:14px 16px;background:var(--rose);flex:none}
 .chatHead b{font:700 15px var(--sans);flex:1}
 .chatCaret{font-size:12px;color:var(--wine);transition:transform .2s}
@@ -236,24 +236,21 @@ h3{margin:0 0 4px;font:700 22px/1.25 var(--serif)}
 <label class="notifyRow"><span>Прихід партнера</span><input type="checkbox" id="notifyPresence"></label>
 <label class="notifyRow"><span>Нові повідомлення в чаті</span><input type="checkbox" id="notifyChat"></label>
 </div></div><button id="logoutBtn" class="btn light small">Вийти</button></div>
-<div class="navwrap">
-<nav class="navgroups" id="navGroups">
-<button class="ng active" data-view="dashboard"><span class="ngIcon">🏠</span><span>Дім</span></button>
-<button class="ng" data-group="story"><span class="ngIcon">📖</span><span>Історія</span></button>
-<button class="ng" data-group="together"><span class="ngIcon">💞</span><span>Разом</span></button>
-<button class="ng" data-group="media"><span class="ngIcon">🎞</span><span>Медіа</span></button>
+<nav class="bottomNav" id="bottomNav">
+<button class="bn active" data-view="dashboard"><span class="bnIcon">🏠</span><span>Дім</span></button>
+<button class="bn" data-view="moments"><span class="bnIcon">📸</span><span>Спогади</span></button>
+<button class="bn" data-view="dreams"><span class="bnIcon">✨</span><span>Мрії</span></button>
+<button class="bn" data-view="letters"><span class="bnIcon">💌</span><span>Листи</span></button>
+<button class="bn" id="bnMore"><span class="bnIcon">⋯</span><span>Ще</span></button>
 </nav>
-<nav class="nav hidden" id="nav">
-<button data-view="moments" data-group="story">📸 Спогади</button>
-<button data-view="dreams" data-group="story">✨ Мрії</button>
-<button data-view="letters" data-group="together">💌 Листи</button>
-<button data-view="wishlist" data-group="together">🎁 Бажання</button>
-<button data-view="movies" data-group="together">🎬 Фільми</button>
-<button data-view="mood" data-group="together">💭 Настрій</button>
-<button data-view="music" data-group="media">🎵 Музика</button>
-<button data-view="gallery" data-group="media">🖼 Галерея</button>
-</nav>
-</div>
+<div id="moreSheet" class="modalback hidden"><div class="modal moreModal"><div class="modalhead"><h2>Більше розділів</h2><button id="moreClose" class="btn light small">✕</button></div>
+<div class="moreGrid">
+<button data-view="wishlist"><span class="bnIcon">🎁</span><span>Бажання</span></button>
+<button data-view="movies"><span class="bnIcon">🎬</span><span>Фільми</span></button>
+<button data-view="mood"><span class="bnIcon">💭</span><span>Настрій</span></button>
+<button data-view="music"><span class="bnIcon">🎵</span><span>Музика</span></button>
+<button data-view="gallery"><span class="bnIcon">🖼</span><span>Галерея</span></button>
+</div></div></div>
 <section class="view active" id="view-dashboard"><div class="hero"><h1 id="greeting">Кожна мить — наша.</h1><div class="together"><div class="muted tiny">ми разом вже</div><div id="togetherCount" class="number">—</div><div class="muted tiny">днів нашої історії</div><div id="togetherHint" class="tiny muted"></div></div></div>
 <div id="presenceLine"></div>
 <div class="quickadd" id="quickAdd"></div>
@@ -358,15 +355,16 @@ function touchPresence(){const u=auth.currentUser;if(!u)return;setDoc(doc(db,'pr
 if(!presenceWarned){presenceWarned=true;toast('Не вдалося оновити статус «на сайті». Перевірте правила Firestore для вашого акаунту.')}})}
 function presenceOnWake(){if(document.visibilityState==='hidden')return;touchPresence();renderAll()}
 
-$('nav').onclick=e=>{const b=e.target.closest('button[data-view]');if(b)showView(b.dataset.view)};
-const GROUP_OF={moments:'story',dreams:'story',letters:'together',wishlist:'together',movies:'together',mood:'together',music:'media',gallery:'media'};
-$('navGroups').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.view)return showView(b.dataset.view);const g=b.dataset.group,first=[...document.querySelectorAll('#nav button')].find(x=>x.dataset.group===g);if(first)showView(first.dataset.view)};
+const MORE_VIEWS=['wishlist','movies','mood','music','gallery'];
+$('bottomNav').onclick=e=>{const b=e.target.closest('button[data-view]');if(b)return showView(b.dataset.view);if(e.target.closest('#bnMore'))$('moreSheet').classList.remove('hidden')};
+$('moreClose').onclick=()=>$('moreSheet').classList.add('hidden');
+$('moreSheet').onclick=e=>{if(e.target.id==='moreSheet')e.currentTarget.classList.add('hidden')};
+$('moreSheet').querySelector('.moreGrid').onclick=e=>{const b=e.target.closest('button[data-view]');if(!b)return;showView(b.dataset.view);$('moreSheet').classList.add('hidden')};
 document.body.addEventListener('click',e=>{const a=e.target.closest('[data-add]');if(a){const t=a.dataset.add;t==='letter'?openModal('letter'):t==='photo'?openModal('photo'):openModal('item',null,'moments',t==='memory')}const g=e.target.closest('[data-go]');if(g)showView(g.dataset.go)});
-function showView(name){document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===name));document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id==='view-'+name));
-const group=GROUP_OF[name]||'';
-document.querySelectorAll('.ng').forEach(b=>b.classList.toggle('active',b.dataset.view==='dashboard'?name==='dashboard':b.dataset.group===group));
-if(group){$('nav').classList.remove('hidden');document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('hidden',b.dataset.group!==group))}
-else{$('nav').classList.add('hidden')}
+function showView(name){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id==='view-'+name));
+const inMore=MORE_VIEWS.includes(name);
+document.querySelectorAll('#bottomNav .bn[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===name));
+$('bnMore').classList.toggle('active',inMore);
 window.scrollTo({top:0,behavior:'smooth'})}
 const EM=['❤️','😍','🥹','😂'],yr=n=>n%10===1&&n%100!==11?'рік':[2,3,4].includes(n%10)&&![12,13,14].includes(n%100)?'роки':'років';
 const react=i=>{const uid=auth.currentUser?.uid,r=i.reactions||{};return `<div class="react">${EM.map(e=>{const n=Object.values(r).filter(v=>v===e).length;return `<button class="rb${r[uid]===e?' on':''}" onclick="reactTo('${i.col}','${i.id}','${e}')">${e}${n?`<span>${n}</span>`:''}</button>`}).join('')}</div>`};
